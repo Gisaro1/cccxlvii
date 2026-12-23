@@ -1,10 +1,4 @@
 import { useState } from "react";
-interface User{
-    name:string
-    role:string
-    era:string
-    book:string
-}
 const historicalBiblePeople = {
   abraham: { name: "Abraham", role: "Patriarch", era: "Patriarchal period", book: "Genesis" },
   moses: { name: "Moses", role: "Prophet and leader", era: "Exodus", book: "Exodus" },
@@ -19,18 +13,17 @@ const historicalBiblePeople = {
 };
 
 function SearchLab() {
-    const [input,setInput] = useState<User[]>(Object.values(historicalBiblePeople))
-    function HandleInput(e: React.KeyboardEvent<HTMLInputElement>){
-        setInput(Object.values(historicalBiblePeople).filter(item => item.name.toLowerCase().includes(e.currentTarget.value)))
-    }
+    const [query,setQuery] = useState('')
+    const people = Object.values(historicalBiblePeople)
+    const filtered = people.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()))
   return (
     <div className="bg-[#030613] h-screen flex items-center justify-center font-mono text-cyan-600 text-lg flex-col">
         <h1 className="font-bold text-2xl pb-4">Search Names</h1>
         <div className="bg-[#06101d] px-8 py-3 rounded-lg w-fit">
-            <input type="text" placeholder="Everything.." className="w-full outline-none" onKeyUp={HandleInput} />
+            <input type="text" placeholder="Everything.." className="w-full outline-none" value={query} onChange={e =>setQuery(e.target.value)} />
         </div>
-        {Object.values(input).map(char => (
-            <p key={char.book}>{char.name}</p>
+        {filtered.map(person => (
+            <p key={person.name}>{person.name}</p>
         ))}
     </div>
   )
